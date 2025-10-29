@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ParrotHub - Home</title>
+    
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>🦜 ParrotHub</h1>
+        <nav>
+            <a th:href="@{/}">Home</a> |
+            <a th:href="@{/login}">Login</a> |
+            <a th:href="@{/register}">Register</a> |
+            <a th:href="@{/parrots}">View Parrots</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <section>
+            <h2>Welcome to ParrotHub!</h2>
+            <p>Buy and sell parrots easily. Explore beautiful parrots from trusted sellers.</p>
+        </section>
+
+        <section>
+            <h3>Featured Parrots</h3>
+            <div th:if="${parrots != null}">
+                <div th:each="parrot : ${parrots}">
+                    <h4 th:text="${parrot.name} + ' (' + parrot.species + ')'"></h4>
+                    <p th:text="'Price: ₹' + ${parrot.price}"></p>
+                    <p th:text="${parrot.description}"></p>
+                    <a th:href="@{'/parrots/' + ${parrot.id}}">View Details</a>
+                    <hr>
+                </div>
+            </div>
+            <div th:if="${parrots == null}">
+                <p>No parrots available right now. Check back later!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 ParrotHub. All rights reserved.</p>
+    </footer>
+</body>
+</html>
